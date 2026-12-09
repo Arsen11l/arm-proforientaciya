@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="АРМ ответственного за профориентационную работу кафедры: школы и колледжи, абитуриенты, мероприятия, консультации, расписание преподавателей, отчёты.">
+<meta name="theme-color" content="#0a1330">
+<title>АРМ профориентации кафедры</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d6bff'/%3E%3Cpath d='M7 13l9-5 9 5-9 5z' fill='white'/%3E%3Cpath d='M11 16v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('arm_prof_v2')||'{}');if(t.settings&&t.settings.theme)document.documentElement.dataset.theme=t.settings.theme}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<aside id="side" aria-label="Главное меню">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 12l11-6 11 6-11 6z" fill="currentColor"/><path d="M10 15.5v5.5c0 1.8 2.8 3.5 6 3.5s6-1.7 6-3.5v-5.5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></div>
+    <div><b>АРМ профориентации</b><span id="brandDep">Кафедра</span></div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="side-foot">
+    <button class="sb" data-a="imp"><i class="ic">⇪</i>Импорт из Excel / CSV</button>
+    <button class="sb" data-a="expAll"><i class="ic">⇩</i>Экспорт всего в Excel</button>
+    <button class="sb" data-a="theme"><i class="ic">◐</i>Сменить тему</button>
+  </div>
+</aside>
+<div class="shade" data-a="menu"></div>
+<div class="wrap">
+  <header class="top">
+    <button class="burger" data-a="menu" aria-label="Меню">☰</button>
+    <div class="gs">
+      <input id="gq" type="search" placeholder="Поиск по всему: ФИО, школа, город, телефон…  (Ctrl+K)" aria-label="Глобальный поиск" autocomplete="off">
+      <div id="gres" class="gres" hidden></div>
+    </div>
+    <div class="top-r">
+      <button class="iconbtn" data-a="alerts" aria-label="Требует внимания" title="Требует внимания">🔔<span id="bell" class="dot" hidden></span></button>
+      <button class="iconbtn" data-a="nav" data-v="help" title="Справка (F1)" aria-label="Справка">?</button>
+      <button class="me" data-a="nav" data-v="my" title="Моё расписание"><span id="meAv" class="av">?</span><span id="meName" class="me-n">Выберите себя</span></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" hidden accept=".xlsx,.xls,.csv,.json">
+
+<script src="js/utils.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/store.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/views.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/help.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
